@@ -1,0 +1,33 @@
+{
+  "id": "/appinc-abarrotes/",
+  "name": "AppInc Abarrotes TPV",
+  "short_name": "AppInc",
+  "description": "Punto de venta para tiendas de abarrotes. Funciona sin internet.",
+  "lang": "es-MX",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "fullscreen", "minimal-ui"],
+  "orientation": "any",
+  "theme_color": "#0B0B0D",
+  "background_color": "#0B0B0D",
+  "categories": ["business", "productivity", "shopping"],
+  "icons": [
+    { "src": "icons/appicon-72.png",  "sizes": "72x72",   "type": "image/png", "purpose": "any" },
+    { "src": "icons/appicon-96.png",  "sizes": "96x96",   "type": "image/png", "purpose": "any" },
+    { "src": "icons/appicon-128.png", "sizes": "128x128", "type": "image/png", "purpose": "any" },
+    { "src": "icons/appicon-144.png", "sizes": "144x144", "type": "image/png", "purpose": "any" },
+    { "src": "icons/appicon-152.png", "sizes": "152x152", "type": "image/png", "purpose": "any" },
+    { "src": "icons/appicon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/appicon-384.png", "sizes": "384x384", "type": "image/png", "purpose": "any" },
+    { "src": "icons/appicon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Nueva venta", "short_name": "Vender", "url": "./index.html?vista=venta", "icons": [{ "src": "icons/appicon-96.png", "sizes": "96x96" }] },
+    { "name": "Corte de caja", "short_name": "Corte", "url": "./index.html?vista=corte", "icons": [{ "src": "icons/appicon-96.png", "sizes": "96x96" }] },
+    { "name": "Inventario", "short_name": "Inventario", "url": "./index.html?vista=inventario", "icons": [{ "src": "icons/appicon-96.png", "sizes": "96x96" }] }
+  ]
+}

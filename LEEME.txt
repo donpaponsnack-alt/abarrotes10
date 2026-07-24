@@ -1,0 +1,81 @@
+════════════════════════════════════════════════════════
+  APPINC ABARROTES · TPV 8.0
+  Punto de venta que funciona sin internet
+════════════════════════════════════════════════════════
+
+CONTENIDO DE LA CARPETA
+  index.html      La aplicación completa
+  manifest.json   Ficha de instalación (nombre e iconos)
+  sw.js           Service worker: lo que la hace funcionar sin internet
+  icons/          El logo en todos los tamaños que piden Android/iOS/Windows
+  libs/           Opcional, solo para el QR de cobro
+
+─────────────────────────────────────────────
+POR QUÉ ANTES NO APARECÍA EL ICONO
+─────────────────────────────────────────────
+Eran dos cosas:
+
+1) manifest.json apuntaba a "icons/appicon.jpg" pero el archivo real
+   es appicon.png. El sistema buscaba un archivo que no existe.
+   Ya está corregido y ahora hay 8 tamaños + versión "maskable"
+   (la que Android recorta en círculo sin comerse el logo).
+
+2) sw.js estaba vacío (0 bytes). Sin service worker, Android y Chrome
+   no consideran la app instalable, así que nunca ofrecían el icono
+   ni guardaban nada para usarla sin internet. Ya está escrito.
+
+IMPORTANTE: el icono y la instalación SOLO funcionan si la carpeta se
+abre por http:// o https://. Si abres index.html con doble clic
+(dirección file:///C:/...), el navegador bloquea el service worker por
+seguridad: la app funciona, pero no se instala ni muestra icono.
+
+─────────────────────────────────────────────
+CÓMO ABRIRLA (elige una)
+─────────────────────────────────────────────
+A) EN LA COMPUTADORA, RÁPIDO
+   Doble clic en "abrir-tpv.bat" (Windows, necesita Python instalado).
+   Abre http://localhost:8000 en Chrome y ahí sí puedes instalarla:
+   menú ⋮ > "Instalar AppInc Abarrotes".
+
+B) EN EL CELULAR O TABLET (lo recomendado)
+   Sube la carpeta una sola vez, con internet, a un hosting gratis
+   (netlify.com/drop es arrastrar y soltar, o GitHub Pages).
+   Abre el link en Chrome > ⋮ > "Agregar a pantalla de inicio".
+   A partir de ahí queda instalada con su icono y trabaja sin internet:
+   el service worker ya guardó todo en el equipo.
+   Puedes quedarte sin señal, sin datos, sin wifi. Sigue vendiendo.
+
+C) SIN INTERNET NUNCA, EN ANDROID
+   Instala "Simple HTTP Server" o Termux, apunta a la carpeta y abre
+   http://localhost:8080. Misma historia.
+
+─────────────────────────────────────────────
+PRIMERA VEZ
+─────────────────────────────────────────────
+  PIN de administración: 4321   ← cámbialo en Ajustes hoy mismo
+  Cajero de ejemplo: "Encargado", PIN 1111
+
+  1. Administración > Ajustes: nombre, dirección, teléfono, pie de ticket.
+  2. Administración > Inventario: da de alta tus productos con COSTO
+     y precio. Sin el costo no se puede calcular la ganancia.
+  3. Cada mañana: toca "Abrir caja" y anota el fondo.
+  4. Cada noche: "Hacer corte y cerrar", cuenta el dinero y compara.
+  5. Cada semana: Administración > Respaldo > Descargar respaldo.
+
+─────────────────────────────────────────────
+ATAJOS DE TECLADO (para caja con teclado)
+─────────────────────────────────────────────
+  F2  Cobrar en efectivo      F3  Buscar producto
+  F4  Abrir otra cuenta       F9  Ir al lector de código
+  Esc Cerrar ventanas
+
+─────────────────────────────────────────────
+DÓNDE VIVEN LOS DATOS
+─────────────────────────────────────────────
+En el navegador del equipo (IndexedDB). No se van a ninguna nube.
+Eso significa: si formatean el equipo, borran datos del navegador o
+se pierde el celular, SE PIERDE TODO. El respaldo semanal no es
+opcional. La app te avisa si llevas más de 7 días sin hacer uno.
+
+Al actualizar index.html, sube el número de VERSION en sw.js
+(línea 4) para que los equipos descarguen la versión nueva.
